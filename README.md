@@ -7,7 +7,8 @@
 [![Studio](https://img.shields.io/badge/Studio-Live%20Demo-06d6a0.svg)](https://modelscope.cn/studios/DreamStarPaint/AetherPoem-PNN)
 
 > **Live demo** → ModelScope Studio: [DreamStarPaint/AetherPoem-PNN](https://modelscope.cn/studios/DreamStarPaint/AetherPoem-PNN)
-> **Model weights** → in this repository: `pnn_v71_best.pt` (31.7 MB) + `vocab.json`
+> **Model weights** → hosted on ModelScope (not in this repo): `pnn_v71_best.pt` (31.7 MB) + `vocab.json`
+> **Get the weights** → `python download_weights.py`
 > **Chinese version of this README** → [`README_CN.md`](README_CN.md)
 
 ---
@@ -431,7 +432,28 @@ We have corrected the numbers in this README, in the model card, and in the acco
 
 ```bash
 pip install -r requirements.txt
-python app.py          # → http://0.0.0.0:7860
+python download_weights.py     # fetch weights into weights/ (from ModelScope)
+python app.py                  # → http://0.0.0.0:7860
+```
+
+### Get the weights
+
+This repository contains **code only** — the model weights are hosted on ModelScope and fetched on demand:
+
+```bash
+python download_weights.py           # pnn_v71_best.pt + vocab.json
+python download_weights.py --all     # also the from-scratch 20k checkpoint
+python download_weights.py --check   # verify local files only
+```
+
+The script prefers the ModelScope SDK and falls back to a direct HTTP download with resume support. Manual alternative:
+
+```bash
+# https://www.modelscope.cn/api/v1/models/DreamStarPaint/AetherPoem-PNN/repo?Revision=master&FilePath=pnn_v71_best.pt
+curl -L -o weights/pnn_v71_best.pt \
+  "https://www.modelscope.cn/api/v1/models/DreamStarPaint/AetherPoem-PNN/repo?Revision=master&FilePath=pnn_v71_best.pt"
+curl -L -o weights/vocab.json \
+  "https://www.modelscope.cn/api/v1/models/DreamStarPaint/AetherPoem-PNN/repo?Revision=master&FilePath=vocab.json"
 ```
 
 ### Use the model from Python
@@ -439,6 +461,7 @@ python app.py          # → http://0.0.0.0:7860
 ```python
 import json, sys, torch
 sys.path.insert(0, "aetherpoem")
+# run `python download_weights.py` first
 
 from loop_pnn_lm import LoopPNNLM
 from pnn_v7 import LoopPNNConfig
