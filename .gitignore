@@ -11,3 +11,4 @@ e2e_out.txt
 online_out*.txt
 verify_out.txt
 server.log
+weights/
