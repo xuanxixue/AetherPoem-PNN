@@ -714,7 +714,7 @@ We thank **Nanjing Qimeng Xinghui Technology Co., Ltd. (DreamStarPaint)** for su
 - **Training**: AdamW, lr $2\times10^{-4}$, warmup 200, wd 0.01, gradient clipping 1.0, batch 8, 20,000 steps; $\tau$ annealed exponentially from 1.0 to $10^{-2}$; `torch.utils.checkpoint` over the shared block.
 - **Data**: 424,676 poems → 552,631 sequences → 31,894,446 tokens; split 541,564/5,537/5,530, seed 42; vocabulary 8,016.
 - **Inference**: temperature 0.9, top-k 24, $\tau=0.01$, repetition penalty 1.15; soft tone penalty $-6\times0.85$; hard rhyme mask $-\infty$.
-- **Open source**: code, weights, prosody tables, the label system, and the Studio application are released under Apache-2.0.
+- **Open source**: code, prosody tables, the label system, and the Studio application are released under Apache-2.0 at <https://github.com/xuanxixue/AetherPoem-PNN>; the **weights are hosted on ModelScope** and fetched with `download_weights.py` (measured ~14 s for the 31.7 MB checkpoint, with resume support).
 
 ### B. Hard-constraint quick reference
 
@@ -729,7 +729,8 @@ We thank **Nanjing Qimeng Xinghui Technology Co., Ltd. (DreamStarPaint)** for su
 
 ### C. Links
 
-- **Model**: <https://modelscope.cn/models/DreamStarPaint/AetherPoem-PNN>
+- **Code**: <https://github.com/xuanxixue/AetherPoem-PNN>
+- **Model & weights**: <https://modelscope.cn/models/DreamStarPaint/AetherPoem-PNN>
 - **Live demo**: <https://modelscope.cn/studios/DreamStarPaint/AetherPoem-PNN>
 - **Project page**: <https://xuanxixue-aether.app.workbuddy.host/index.html>
 - **License**: Apache License 2.0
