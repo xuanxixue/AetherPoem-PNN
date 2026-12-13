@@ -718,7 +718,7 @@ GRPO 的第一次运行在 step 350 处以 `RuntimeError: element 0 of tensors d
 - **训练**：AdamW，lr $2\times10^{-4}$，warmup 200，wd 0.01，梯度裁剪 1.0，batch 8，20,000 步；$\tau$ 由 1.0 指数退火至 $10^{-2}$；共享块 `torch.utils.checkpoint`。
 - **数据**：424,676 首 → 552,631 样本 → 31,894,446 tokens；划分 541,564/5,537/5,530，种子 42；词表 8,016。
 - **推理**：温度 0.9，top-k 24，$\tau=0.01$，重复惩罚 1.15；平仄软惩罚 $-6\times0.85$；押韵硬掩码 $-\infty$。
-- **开源**：代码、权重、格律表、标签系统与 Studio 应用以 Apache-2.0 协议开源。
+- **开源**：代码、格律表、标签系统与 Studio 应用以 Apache-2.0 协议开源于 GitHub（<https://github.com/xuanxixue/AetherPoem-PNN>）；**权重托管于魔搭**，仓库内以 `download_weights.py` 一键拉取（实测 31.7 MB 约 14 秒，支持断点续传）。
 
 ### B. 硬约束速查表
 
@@ -733,7 +733,8 @@ GRPO 的第一次运行在 step 350 处以 `RuntimeError: element 0 of tensors d
 
 ### C. 链接
 
-- **模型**：<https://modelscope.cn/models/DreamStarPaint/AetherPoem-PNN>
+- **代码**：<https://github.com/xuanxixue/AetherPoem-PNN>
+- **模型与权重**：<https://modelscope.cn/models/DreamStarPaint/AetherPoem-PNN>
 - **在线体验**：<https://modelscope.cn/studios/DreamStarPaint/AetherPoem-PNN>
 - **项目主页**：<https://xuanxixue-aether.app.workbuddy.host/index.html>
 - **许可证**：Apache License 2.0
