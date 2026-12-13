@@ -13,6 +13,8 @@
 
 在线体验：**ModelScope Studio → [AetherPoem-PNN](https://modelscope.cn/studios/DreamStarPaint/AetherPoem-PNN)**
 
+获取权重：**`python download_weights.py`**（权重托管在魔搭，本仓库只放代码）
+
 > 📖 **English version** → [`README.md`](README.md) · 完整英文版含训练全流程（SFT / GRPO 失败记录）与逐条 FAQ。
 
 ---
@@ -289,8 +291,21 @@ prefix = [stoi["<d>"], stoi["梅"], stoi["花"], stoi["<e>"], stoi["<t>"]]
 
 ```bash
 pip install -r requirements.txt
-python app.py          # → http://0.0.0.0:7860
+python download_weights.py     # 从魔搭拉取权重到 weights/
+python app.py                  # → http://0.0.0.0:7860
 ```
+
+### 获取权重
+
+本仓库**只包含代码** —— 权重托管在魔搭，按需拉取：
+
+```bash
+python download_weights.py           # pnn_v71_best.pt + vocab.json
+python download_weights.py --all     # 额外下载 from-scratch 20k 检查点
+python download_weights.py --check   # 仅校验本地权重
+```
+
+脚本优先走魔搭 SDK，失败自动回退到 HTTP 直连（支持断点续传）。
 
 ### 目录结构
 
