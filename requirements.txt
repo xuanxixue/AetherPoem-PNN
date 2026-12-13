@@ -1,0 +1,6 @@
+gradio>=5.49.1
+transformers>=4.44.2
+numpy
+pypinyin
+opencc-python-reimplemented
+modelscope

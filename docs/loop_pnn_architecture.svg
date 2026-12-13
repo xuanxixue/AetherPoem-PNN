@@ -1,0 +1,410 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 4800" font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Hiragino Sans GB',sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060a14"/>
+      <stop offset="50%" stop-color="#080d18"/>
+      <stop offset="100%" stop-color="#0a1020"/>
+    </linearGradient>
+    <marker id="arrBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#4a9eff"/>
+    </marker>
+    <marker id="arrCyan" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#00d4ff"/>
+    </marker>
+    <marker id="arrTeal" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#00f5d4"/>
+    </marker>
+    <marker id="arrPink" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#ff006e"/>
+    </marker>
+    <marker id="arrOrange" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#ff9f1c"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#06d6a0"/>
+    </marker>
+    <marker id="arrPurple" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#b967ff"/>
+    </marker>
+    <marker id="arrYellow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#ffd60a"/>
+    </marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#ff4040"/>
+    </marker>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="4800" fill="url(#bgGrad)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="800" y="48" text-anchor="middle" font-size="32" font-weight="bold" fill="#00d4ff" filter="url(#glow)">Loop-PNN (AetherPoem V7.1) · Full Architecture</text>
+  <text x="800" y="80" text-anchor="middle" font-size="15" fill="#8ba3c7">Shared physics block, looped 4× · Coherence Kernel · Boltzmann Occupancy · Lorentz Resonance · Retarded Phase · Standing Wave</text>
+  <text x="800" y="104" text-anchor="middle" font-size="12" fill="#5a7aa0">Zero Transformer components — attention here is a Boltzmann steady state over oscillator phases, not a learned similarity</text>
+
+  <!-- stat chips -->
+  <rect x="330" y="124" width="220" height="46" rx="6" fill="#0e2030" stroke="#00f5d4" stroke-width="1.5"/>
+  <text x="440" y="143" text-anchor="middle" font-size="11" fill="#5a7aa0">PARAMETERS</text>
+  <text x="440" y="161" text-anchor="middle" font-size="14" fill="#00f5d4" font-weight="bold">7,928,124</text>
+
+  <rect x="570" y="124" width="220" height="46" rx="6" fill="#0e2030" stroke="#06d6a0" stroke-width="1.5"/>
+  <text x="680" y="143" text-anchor="middle" font-size="11" fill="#5a7aa0">VAL NLL</text>
+  <text x="680" y="161" text-anchor="middle" font-size="14" fill="#06d6a0" font-weight="bold">0.094</text>
+
+  <rect x="810" y="124" width="220" height="46" rx="6" fill="#0e2030" stroke="#ff9f1c" stroke-width="1.5"/>
+  <text x="920" y="143" text-anchor="middle" font-size="11" fill="#5a7aa0">LABEL GAP</text>
+  <text x="920" y="161" text-anchor="middle" font-size="14" fill="#ff9f1c" font-weight="bold">0.076</text>
+
+  <rect x="1050" y="124" width="220" height="46" rx="6" fill="#0e2030" stroke="#b967ff" stroke-width="1.5"/>
+  <text x="1160" y="143" text-anchor="middle" font-size="11" fill="#5a7aa0">LOOP SCHEDULE</text>
+  <text x="1160" y="161" text-anchor="middle" font-size="14" fill="#b967ff" font-weight="bold">pre1 + loop×4 + post1</text>
+
+  <line x1="60" y1="196" x2="1540" y2="196" stroke="#2a3a5a" stroke-width="1.5"/>
+
+  <!-- ==================== ① INPUT & CONDITIONING ==================== -->
+  <text x="80" y="228" font-size="19" fill="#00d4ff" font-weight="bold">① Input, Conditioning &amp; Prelude / 输入 · 标签条件 · 前奏</text>
+  <line x1="80" y1="240" x2="1520" y2="240" stroke="#2a3a5a"/>
+
+  <!-- A: token embedding -->
+  <rect x="90" y="262" width="340" height="132" rx="8" fill="#12182a" stroke="#4a9eff" stroke-width="2"/>
+  <text x="110" y="290" font-size="15" fill="#4a9eff" font-weight="bold">Token Embedding / 词嵌入</text>
+  <text x="110" y="318" font-size="13" fill="#8ba3c7">E[token] ∈ ℝ^384</text>
+  <text x="110" y="342" font-size="12" fill="#5a7aa0">init std = 1/√d</text>
+  <text x="110" y="364" font-size="12" fill="#5a7aa0">vocab 8,016 (char-level + 8 special)</text>
+  <text x="110" y="386" font-size="11.5" fill="#5a7aa0">character-level, NOT BBPE, NOT word-level</text>
+
+  <!-- B: label condition -->
+  <rect x="470" y="262" width="650" height="132" rx="8" fill="#12182a" stroke="#b967ff" stroke-width="2"/>
+  <text x="490" y="290" font-size="15" fill="#b967ff" font-weight="bold">Label Condition Prefix / 离散标签条件前缀</text>
+  <text x="490" y="318" font-size="13" fill="#8ba3c7">100 discrete tags · 6 dimensions · ≤ 8 tags per poem · "、"-separated</text>
+  <text x="490" y="340" font-size="12.5" fill="#8ba3c7">题材 19 · 時令 16 · 意象 30 · 情感 19 · 風格 8 · 人物境遇 8</text>
+  <text x="490" y="364" font-size="12" fill="#00f5d4">Inference: plain request → e5-small (frozen, 117M, NOT part of this model) → top-k tag retrieval</text>
+  <text x="490" y="386" font-size="12" fill="#ff9f1c">Labels are ORDINARY TOKENS — no side-channel, no external bias path</text>
+
+  <!-- C: complex oscillator init -->
+  <rect x="1160" y="262" width="350" height="132" rx="8" fill="#12182a" stroke="#00f5d4" stroke-width="2"/>
+  <text x="1180" y="290" font-size="14.5" fill="#00f5d4" font-weight="bold">Complex Oscillator Init / 复振子初态</text>
+  <text x="1180" y="318" font-size="12.5" fill="#8ba3c7">ψ ∈ ℂ^(N×192), stored as ℝ^(N×384)</text>
+  <text x="1180" y="342" font-size="12" fill="#8ba3c7">ψ = a·e^{iθ}  ·  [Re | Im] two-channel</text>
+  <text x="1180" y="364" font-size="12" fill="#8ba3c7">energy_norm → equal-energy shell</text>
+  <text x="1180" y="386" font-size="11.5" fill="#5a7aa0">no LayerNorm anywhere: phase must stay untouched</text>
+
+  <!-- arrows A,B -> C -->
+  <path d="M260,394 L260,420 L1240,420 L1240,398" stroke="#4a9eff" stroke-width="2.5" fill="none" marker-end="url(#arrBlue)"/>
+  <path d="M795,394 L795,412 L1410,412 L1410,398" stroke="#b967ff" stroke-width="2.5" fill="none" marker-end="url(#arrPurple)"/>
+
+  <!-- sequence strip -->
+  <text x="90" y="452" font-size="13" fill="#8ba3c7" font-weight="bold">Training sequence layout / 训练序列布局</text>
+
+  <rect x="150" y="466" width="64" height="40" rx="4" fill="#1a1830" stroke="#3a4a6a"/>
+  <text x="182" y="492" text-anchor="middle" font-size="12" fill="#8ba3c7">&lt;d&gt;</text>
+  <rect x="214" y="466" width="72" height="40" rx="4" fill="#1a1028" stroke="#b967ff"/>
+  <text x="250" y="492" text-anchor="middle" font-size="12.5" fill="#b967ff">梅花</text>
+  <rect x="286" y="466" width="52" height="40" rx="4" fill="#1a1028" stroke="#b967ff"/>
+  <text x="312" y="492" text-anchor="middle" font-size="12.5" fill="#b967ff">、</text>
+  <rect x="338" y="466" width="52" height="40" rx="4" fill="#1a1028" stroke="#b967ff"/>
+  <text x="364" y="492" text-anchor="middle" font-size="12.5" fill="#b967ff">雪</text>
+  <rect x="390" y="466" width="52" height="40" rx="4" fill="#1a1028" stroke="#b967ff"/>
+  <text x="416" y="492" text-anchor="middle" font-size="12.5" fill="#b967ff">、</text>
+  <rect x="442" y="466" width="72" height="40" rx="4" fill="#1a1028" stroke="#b967ff"/>
+  <text x="478" y="492" text-anchor="middle" font-size="12.5" fill="#b967ff">高潔</text>
+  <rect x="514" y="466" width="64" height="40" rx="4" fill="#1a1830" stroke="#3a4a6a"/>
+  <text x="546" y="492" text-anchor="middle" font-size="12" fill="#8ba3c7">&lt;e&gt;</text>
+  <rect x="578" y="466" width="64" height="40" rx="4" fill="#1a1830" stroke="#3a4a6a"/>
+  <text x="610" y="492" text-anchor="middle" font-size="12" fill="#8ba3c7">&lt;t&gt;</text>
+  <rect x="642" y="466" width="150" height="40" rx="4" fill="#101c2e" stroke="#4a9eff"/>
+  <text x="717" y="492" text-anchor="middle" font-size="12.5" fill="#4a9eff">湖風山花</text>
+  <rect x="792" y="466" width="64" height="40" rx="4" fill="#1a1830" stroke="#3a4a6a"/>
+  <text x="824" y="492" text-anchor="middle" font-size="12" fill="#8ba3c7">&lt;p&gt;</text>
+  <rect x="856" y="466" width="460" height="40" rx="4" fill="#0e2620" stroke="#06d6a0"/>
+  <text x="1086" y="492" text-anchor="middle" font-size="12.5" fill="#06d6a0">岸口春山倒，相青有下夕，中天陵上去……</text>
+  <rect x="1316" y="466" width="80" height="40" rx="4" fill="#1a1830" stroke="#3a4a6a"/>
+  <text x="1356" y="492" text-anchor="middle" font-size="12" fill="#8ba3c7">&lt;eos&gt;</text>
+
+  <text x="150" y="534" font-size="12.5" fill="#8ba3c7">Tags, title and body live in ONE sequence → the physics layer models the condition natively; the model has no shortcut around it.</text>
+  <text x="150" y="556" font-size="12" fill="#ff9f1c">Principle P0: content (Ψ) and position (T) never mix in one operator. Why discrete tags? A continuous e5 vector (z ∈ ℝ^384) gave semantic gap ≈ 0.000 — the physics layer ignored it.</text>
+
+  <!-- ==================== ② LOOP CORE ==================== -->
+  <text x="80" y="592" font-size="19" fill="#00d4ff" font-weight="bold">② Loop Core — pre(1) + shared block ×4 + post(1) / 循环骨架</text>
+  <line x1="80" y1="604" x2="1520" y2="604" stroke="#2a3a5a"/>
+
+  <rect x="60" y="620" width="1480" height="1872" rx="14" fill="none" stroke="#b967ff" stroke-width="2" stroke-dasharray="10,5"/>
+
+  <!-- 2.1 prelude: time field + frequency probe -->
+  <rect x="110" y="640" width="1380" height="152" rx="8" fill="#12182a" stroke="#b967ff" stroke-width="2"/>
+  <text x="135" y="670" font-size="16" fill="#b967ff" font-weight="bold">① Time Field + Frequency Probe / 时间场 + 频率探针</text>
+  <text x="135" y="700" font-size="13.5" fill="#8ba3c7">E_ik = exp(i·ω_k·T_i),  ω_k = ω_min·ρ^k  (multi-band geometric spacing)   →   Ψ ← Ψ ⊙ E_i    (unitary ⇒ lossless)</text>
+  <text x="135" y="726" font-size="13.5" fill="#8ba3c7">ω₀_i = ω_min · exp(log_span · σ(s_ωᵀ x_i))     content → spectral fingerprint, one per token per head</text>
+  <text x="135" y="752" font-size="12.5" fill="#5a7aa0">T_i = absolute position, a non-learned buffer · ω₀ and ω are learned device parameters with hard physical bounds</text>
+  <text x="135" y="778" font-size="12.5" fill="#ff9f1c">Why unitary rotation: it encodes position with ZERO gradient decay — an additive positional embedding pollutes the gradient stream.</text>
+
+  <path d="M800,792 L800,812" stroke="#4a9eff" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+  <!-- 2.2 inner dashed: PNNLayer 8-stage -->
+  <rect x="110" y="812" width="1380" height="1140" rx="10" fill="none" stroke="#2a3a5a" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="135" y="842" font-size="15" fill="#00d4ff" font-weight="bold">PNNLayer — the 8-stage physics pipeline / 单层八级流水线</text>
+  <text x="1490" y="842" text-anchor="end" font-size="12" fill="#5a7aa0">every stage is differentiable and physically bounded</text>
+
+  <!-- stage 1 -->
+  <rect x="150" y="862" width="1300" height="128" rx="8" fill="#12182a" stroke="#4a9eff" stroke-width="2"/>
+  <text x="175" y="890" font-size="15" fill="#4a9eff" font-weight="bold">① Polarization / 极化 — Q = ΨW_Q ,  K = ΨW_K ,  V = ΨW_V</text>
+  <rect x="175" y="902" width="400" height="68" rx="6" fill="#0e2030" stroke="#4a9eff"/>
+  <text x="375" y="930" text-anchor="middle" font-size="13" fill="#4a9eff" font-weight="bold">W_Q ∈ ℝ^(d×d)</text>
+  <text x="375" y="952" text-anchor="middle" font-size="11.5" fill="#8ba3c7">transmitter polarization / 发射极化率</text>
+  <rect x="600" y="902" width="400" height="68" rx="6" fill="#0e2030" stroke="#4a9eff"/>
+  <text x="800" y="930" text-anchor="middle" font-size="13" fill="#4a9eff" font-weight="bold">W_K ∈ ℝ^(d×d)</text>
+  <text x="800" y="952" text-anchor="middle" font-size="11.5" fill="#8ba3c7">receiver polarization / 接收极化率</text>
+  <rect x="1025" y="902" width="400" height="68" rx="6" fill="#0e2030" stroke="#4a9eff"/>
+  <text x="1225" y="930" text-anchor="middle" font-size="13" fill="#4a9eff" font-weight="bold">W_V ∈ ℝ^(d×d)</text>
+  <text x="1225" y="952" text-anchor="middle" font-size="11.5" fill="#8ba3c7">radiation mode / 辐射场模式</text>
+
+  <!-- stage 2 -->
+  <rect x="150" y="1012" width="1300" height="100" rx="8" fill="#12182a" stroke="#00d4ff" stroke-width="2"/>
+  <text x="175" y="1040" font-size="15" fill="#00d4ff" font-weight="bold">② Coherence Kernel / 相干核</text>
+  <text x="175" y="1068" font-size="13.5" fill="#8ba3c7">Φ_ij = −⟨q_i , k_j⟩ / √d_k = −‖q_i‖‖k_j‖·cos(Δφ_ij) / √d_k      (drift potential, negative coherence)</text>
+  <text x="175" y="1094" font-size="12.5" fill="#5a7aa0">The dot product IS a cosine of the phase difference → the attention score measures phase alignment, not token identity.</text>
+
+  <!-- stage 3 -->
+  <rect x="150" y="1134" width="1300" height="134" rx="8" fill="#12182a" stroke="#06d6a0" stroke-width="2.5"/>
+  <text x="175" y="1160" font-size="15" fill="#06d6a0" font-weight="bold">③ Boltzmann Occupancy + Causal Kernel / 玻尔兹曼占据 + 因果核</text>
+  <text x="175" y="1186" font-size="13.5" fill="#8ba3c7">A_ij = softmax_j ( β·Φ_ij + log Θ_τ(T_i − T_j) )      β = 1/(k_B T) learnable, clamped to [0.1, 10]</text>
+  <text x="175" y="1210" font-size="13.5" fill="#8ba3c7">Θ_τ(t) = σ(t/τ)  →  as τ→0 it degenerates to the hard Heaviside = Transformer's tril mask</text>
+  <text x="175" y="1236" font-size="13" fill="#ff9f1c">CRITICAL: the causal kernel must enter INSIDE the softmax logit. softmax-then-multiply keeps future mass in the denominator → silent causality leak.</text>
+  <text x="175" y="1256" font-size="11.5" fill="#5a7aa0">Steady-state argument: zero probability current ⇒ n ∝ exp(−Φ/k_B T). The Boltzmann form is a consequence, not an analogy.</text>
+
+  <!-- stage 4 -->
+  <rect x="150" y="1290" width="1300" height="100" rx="8" fill="#12182a" stroke="#ff006e" stroke-width="2"/>
+  <text x="175" y="1318" font-size="15" fill="#ff006e" font-weight="bold">④ Lorentz Resonance Kernel / 洛伦兹共振核</text>
+  <text x="175" y="1346" font-size="13.5" fill="#8ba3c7">K_ij = γ_i γ_j / ( (ω₀_i − ω₀_j)² + ¼(γ_i + γ_j)² ),    γ_i = ratio_h · ω₀_i ,   ratio ∈ [0.01, 0.5] multi-scale</text>
+  <text x="175" y="1372" font-size="12.5" fill="#5a7aa0">K_ii = 1 (self-resonance) · detuned → 0 · Transformer has NO frequency-matching dimension at all.</text>
+
+  <!-- stage 5 -->
+  <rect x="150" y="1412" width="1300" height="100" rx="8" fill="#12182a" stroke="#b967ff" stroke-width="2"/>
+  <text x="175" y="1440" font-size="15" fill="#b967ff" font-weight="bold">⑤ Retarded Phase / 推迟相位</text>
+  <text x="175" y="1468" font-size="13.5" fill="#8ba3c7">P_ij = exp(−i·ω_h·R_ij / c),   R_ij = c(T_i − T_j) ⇒ P_ij = e^{−iω(T_i−T_j)} ,   |P| = 1 (unitary)</text>
+  <text x="175" y="1494" font-size="12.5" fill="#5a7aa0">Physical meaning: a wave that arrives late. |P| = 1 ⇒ no energy leak; monotone R ⇒ ordered transmission.</text>
+
+  <!-- stage 6 -->
+  <rect x="150" y="1534" width="1300" height="118" rx="8" fill="#12182a" stroke="#4a9eff" stroke-width="2"/>
+  <text x="175" y="1562" font-size="15" fill="#4a9eff" font-weight="bold">⑥ Standing-Wave Superposition / 驻波叠加</text>
+  <text x="175" y="1590" font-size="13.5" fill="#8ba3c7">W = A ⊙ K^λ   (λ = learnable resonance weight, clamped to [0, 2])</text>
+  <text x="175" y="1616" font-size="13.5" fill="#8ba3c7">Ψ_out = (W ⊙ e^{iθ}) · V   →   real envelope × complex phase, then W_O (output polarization synthesis)</text>
+  <text x="175" y="1642" font-size="12.5" fill="#5a7aa0">Four independent physical channels are multiplied: coherence ∧ resonance ∧ causality ∧ retardation — all four are required.</text>
+
+  <!-- stage 7 -->
+  <rect x="150" y="1674" width="1300" height="126" rx="8" fill="#12182a" stroke="#ff9f1c" stroke-width="2"/>
+  <text x="175" y="1702" font-size="15" fill="#ff9f1c" font-weight="bold">⑦ Resonance Nonlinearity + Residual / 共振非线性 + 残差</text>
+  <text x="175" y="1730" font-size="13.5" fill="#8ba3c7">g(u; δ) = u / √(1 + δ²),   δ = (ω₀_i − ω_h) / (γ_h·ω_h)   →  gain ∈ (0, 1]; only the resonant band is amplified</text>
+  <text x="175" y="1756" font-size="13.5" fill="#8ba3c7">Ψ ← Ψ + g(Ψ)     (residual is mandatory — without it the compressed map decays exponentially with depth)</text>
+  <text x="175" y="1786" font-size="13" fill="#ff9f1c">The gain MUST be a causal prefix mean. A plain mean over positions lets position i see j &gt; i → leaked future → teacher-forcing NLL looks great, free generation collapses.</text>
+
+  <!-- stage 8 -->
+  <rect x="150" y="1822" width="1300" height="100" rx="8" fill="#12182a" stroke="#00f5d4" stroke-width="2"/>
+  <text x="175" y="1850" font-size="15" fill="#00f5d4" font-weight="bold">⑧ Energy Normalization / 能量归一</text>
+  <text x="175" y="1878" font-size="13.5" fill="#8ba3c7">Ψ ← Ψ · √m / √(‖Ψ‖² + ε),  with scale clamped to [0.1, 10]</text>
+  <text x="175" y="1904" font-size="12.5" fill="#5a7aa0">Projection onto the equal-energy shell: amplitude AND phase stay interpretable. This is the replacement for LayerNorm.</text>
+
+  <path d="M800,1952 L800,1976" stroke="#4a9eff" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+  <!-- 2.3 loop schedule -->
+  <rect x="110" y="1976" width="1380" height="340" rx="8" fill="#12182a" stroke="#b967ff" stroke-width="2"/>
+  <text x="135" y="2006" font-size="16" fill="#b967ff" font-weight="bold">Loop Schedule / 循环调度 — depth for free</text>
+
+  <rect x="150" y="2024" width="300" height="122" rx="6" fill="#0e2030" stroke="#4a9eff" stroke-width="2"/>
+  <text x="300" y="2056" text-anchor="middle" font-size="14" fill="#4a9eff" font-weight="bold">PRE × 1</text>
+  <text x="300" y="2080" text-anchor="middle" font-size="12" fill="#8ba3c7">independent PNNLayer</text>
+  <text x="300" y="2104" text-anchor="middle" font-size="12" fill="#8ba3c7">own parameters</text>
+  <text x="300" y="2130" text-anchor="middle" font-size="11.5" fill="#5a7aa0">inherits pretrained weights</text>
+
+  <rect x="490" y="2024" width="560" height="122" rx="6" fill="#1a1028" stroke="#b967ff" stroke-width="2.5"/>
+  <text x="770" y="2056" text-anchor="middle" font-size="14" fill="#b967ff" font-weight="bold">SHARED PHYSICS BLOCK × 4  —  ONE PNNLayer, called four times</text>
+  <text x="770" y="2082" text-anchor="middle" font-size="12" fill="#8ba3c7">identical weights each round: W_Q, W_K, W_V, W_O, β, γ, ω₀, ω, λ</text>
+  <text x="770" y="2106" text-anchor="middle" font-size="12" fill="#8ba3c7">4 kernel calls, ZERO extra parameters — depth is bought with compute, not with weights</text>
+  <text x="770" y="2132" text-anchor="middle" font-size="11.5" fill="#ff9f1c">Only the shared block is looped; pre and post stay independent.</text>
+
+  <rect x="1090" y="2024" width="300" height="122" rx="6" fill="#0e2030" stroke="#4a9eff" stroke-width="2"/>
+  <text x="1240" y="2056" text-anchor="middle" font-size="14" fill="#4a9eff" font-weight="bold">POST × 1</text>
+  <text x="1240" y="2080" text-anchor="middle" font-size="12" fill="#8ba3c7">independent PNNLayer</text>
+  <text x="1240" y="2104" text-anchor="middle" font-size="12" fill="#8ba3c7">own parameters</text>
+  <text x="1240" y="2130" text-anchor="middle" font-size="11.5" fill="#5a7aa0">final re-synthesis</text>
+
+  <path d="M450,2085 L490,2085" stroke="#4a9eff" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <path d="M1050,2085 L1090,2085" stroke="#4a9eff" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <path d="M770,2146 L770,2166 L620,2166 L620,2186" stroke="#b967ff" stroke-width="2" stroke-dasharray="5,3" fill="none" marker-end="url(#arrPurple)"/>
+  <text x="1000" y="2178" font-size="11.5" fill="#b967ff">r ← r + 1  (loop back into the same shared block)</text>
+
+  <text x="135" y="2212" font-size="13" fill="#8ba3c7">Loop update:   Ψ ← Ψ + s·(out − Ψ) ,   s = residual_scale = 0.5      (Loop-Transformer style variance damping at the 1/√L magnitude)</text>
+  <text x="135" y="2238" font-size="13" fill="#8ba3c7">Order parameter:   r_t = | mean(e^{iθ}) | ∈ [0, 1]      (Kuramoto synchronisation measure, recorded after EVERY loop)</text>
+  <text x="135" y="2264" font-size="13" fill="#8ba3c7">Adaptive halting (inference only):  if r_t &gt; 0.86 for 2 consecutive loops → stop early → adaptive compute depth</text>
+  <text x="135" y="2292" font-size="12.5" fill="#ff9f1c">A Transformer has no equivalent of r: it is a physical convergence signal, not a heuristic threshold on entropy.</text>
+  <text x="135" y="2312" font-size="12" fill="#5a7aa0">Training always runs the full 4 loops so the gradient path stays complete; only inference is allowed to halt early.</text>
+
+  <!-- 2.4 clipping -->
+  <rect x="110" y="2338" width="1380" height="134" rx="8" fill="#1a1020" stroke="#ff4040" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="135" y="2366" font-size="15" fill="#ff4040" font-weight="bold">Physics Clipping / 物理量裁剪 — mandatory at every optimizer step</text>
+  <text x="135" y="2394" font-size="12.5" fill="#ff9f1c">γ ratio ∈ [0.01, 0.5]  (lower bound = the arrow of time never dies, so causality stays valid)   ·   β ∈ [0.1, 10]  (softmax saturation guard)</text>
+  <text x="135" y="2416" font-size="12.5" fill="#ff9f1c">ω₀ &gt; 1e-4   ·   ω &gt; 1e-4   (degenerate frequency guard)   ·   λ ∈ [0, 2]  (resonance weight)   ·   τ ≥ 1e-2  (causal sharpness floor)</text>
+  <text x="135" y="2438" font-size="12.5" fill="#ff9f1c">nan_to_num(±1e3) after the resonance gain   (a resonance blow-up must never poison the next GEMM — it crashes cuBLAS)</text>
+  <text x="135" y="2458" font-size="12" fill="#8ba3c7">These bounds are not regularizers bolted on afterwards — they are the physical admissibility conditions of the device.</text>
+
+  <!-- ==================== ③ READ-OUT ==================== -->
+  <text x="80" y="2510" font-size="19" fill="#00d4ff" font-weight="bold">③ Read-out / 读出</text>
+  <line x1="80" y1="2522" x2="1520" y2="2522" stroke="#2a3a5a"/>
+
+  <rect x="200" y="2544" width="1200" height="150" rx="8" fill="#12182a" stroke="#00f5d4" stroke-width="2"/>
+  <text x="225" y="2576" font-size="16" fill="#00f5d4" font-weight="bold">Output Head — Polarization Synthesis to Vocabulary / 极化合成到词表</text>
+  <text x="225" y="2606" font-size="13.5" fill="#8ba3c7">Ψ^L  →  energy_norm  →  logits = W_O · Ψ^L ∈ ℝ^(N×V)      (W_O ∈ ℝ^(384×8016), no bias)</text>
+  <text x="225" y="2632" font-size="13" fill="#8ba3c7">EOS suppression: the first 8 positions after &lt;p&gt; receive a −8.0 logit penalty on &lt;eos&gt; → kills the "premature stop" failure mode</text>
+  <text x="225" y="2658" font-size="13" fill="#ff9f1c">Hard ban on punctuation inside the body — the decoder inserts punctuation, the model never emits it.</text>
+  <text x="225" y="2682" font-size="12" fill="#5a7aa0">Total parameter budget is dominated by the embedding (8,016 × 384) and the head, not by the physics core.</text>
+
+  <!-- ==================== ④ CONSTRAINED DECODING ==================== -->
+  <text x="80" y="2724" font-size="19" fill="#00d4ff" font-weight="bold">④ Regulated-Verse Constrained Decoding / 近体诗格律约束解码 — inference-time, weights untouched</text>
+  <line x1="80" y1="2736" x2="1520" y2="2736" stroke="#2a3a5a"/>
+
+  <rect x="90" y="2760" width="440" height="262" rx="8" fill="#12182a" stroke="#ffd60a" stroke-width="2"/>
+  <text x="112" y="2790" font-size="15" fill="#ffd60a" font-weight="bold">Meter &amp; Pattern Table / 格律谱</text>
+  <text x="112" y="2820" font-size="12.5" fill="#8ba3c7">五绝 · 五律  →  5 chars / line · 4 / 8 lines</text>
+  <text x="112" y="2844" font-size="12.5" fill="#8ba3c7">七绝 · 七律  →  7 chars / line · 4 / 8 lines</text>
+  <text x="112" y="2868" font-size="12.5" fill="#8ba3c7">4 patterns per meter: 仄起 / 平起 × 首句入韵 / 不入韵</text>
+  <text x="112" y="2892" font-size="12.5" fill="#8ba3c7">律诗 = 绝句 + 粘对续接的后四句</text>
+  <text x="112" y="2922" font-size="12.5" fill="#ff9f1c">Only key positions are constrained: 2 · 4 · 6 (+ line end)</text>
+  <text x="112" y="2944" font-size="12" fill="#8ba3c7">→ 一三五不论，二四六分明</text>
+  <text x="112" y="2972" font-size="12" fill="#5a7aa0">Line length is fixed by the pattern, not by the model.</text>
+  <text x="112" y="2994" font-size="12" fill="#5a7aa0">The decoder emits exactly L tokens per line.</text>
+
+  <rect x="560" y="2760" width="440" height="262" rx="8" fill="#12182a" stroke="#06d6a0" stroke-width="2"/>
+  <text x="582" y="2790" font-size="15" fill="#06d6a0" font-weight="bold">Tone Mask / 平仄掩码</text>
+  <text x="582" y="2820" font-size="12.5" fill="#8ba3c7">tone from pypinyin: 1/2 = 平 (level), 3/4 = 仄 (oblique)</text>
+  <text x="582" y="2844" font-size="12.5" fill="#8ba3c7">+ RUSHENG table: ~150 入声 characters that Modern</text>
+  <text x="582" y="2866" font-size="12.5" fill="#8ba3c7">Mandarin now reads as level but ancient prosody counts 仄</text>
+  <text x="582" y="2896" font-size="12.5" fill="#8ba3c7">strength = 1.0  →  hard −∞ on the wrong tone</text>
+  <text x="582" y="2920" font-size="12.5" fill="#8ba3c7">strength = 0.85 →  soft −6·0.85 penalty (default)</text>
+  <text x="582" y="2950" font-size="12.5" fill="#ff9f1c">Tone is deliberately NOT hard: 一三五 must stay free</text>
+  <text x="582" y="2972" font-size="12" fill="#5a7aa0">so that semantics is not squeezed out of the line.</text>
+  <text x="582" y="2994" font-size="12" fill="#5a7aa0">Measured key-position compliance: 100 %.</text>
+
+  <rect x="1030" y="2760" width="480" height="262" rx="8" fill="#12182a" stroke="#ff006e" stroke-width="2"/>
+  <text x="1052" y="2790" font-size="15" fill="#ff006e" font-weight="bold">Rhyme Hard Mask / 押韵硬掩码</text>
+  <text x="1052" y="2820" font-size="12.5" fill="#8ba3c7">rhyme class = pypinyin final → coarse 平水韵 group</text>
+  <text x="1052" y="2842" font-size="12.5" fill="#8ba3c7">(宽押 grouping: an / en / ang / eng / i / u / ai / ao …)</text>
+  <text x="1052" y="2872" font-size="12.5" fill="#ff006e">The rhyme group is FIXED by the FIRST rhyming position</text>
+  <text x="1052" y="2894" font-size="12.5" fill="#ff006e">→ line 1 if 首句入韵, otherwise line 2</text>
+  <text x="1052" y="2924" font-size="12.5" fill="#8ba3c7">Every later rhyming position: hard −∞ outside that group</text>
+  <text x="1052" y="2946" font-size="12.5" fill="#8ba3c7">If no character satisfies tone AND rhyme together,</text>
+  <text x="1052" y="2968" font-size="12.5" fill="#8ba3c7">rhyme wins and tone is relaxed.</text>
+  <text x="1052" y="2994" font-size="12" fill="#5a7aa0">Soft rhyme penalty alone only reached 33 % rhyme rate.</text>
+
+  <rect x="90" y="3046" width="1420" height="150" rx="8" fill="#0e2030" stroke="#06d6a0" stroke-width="2"/>
+  <text x="115" y="3078" font-size="15" fill="#06d6a0" font-weight="bold">Measured Structural Compliance / 实测结构合规率</text>
+  <text x="115" y="3108" font-size="13" fill="#8ba3c7">句数 ✓   ·   每句字数 [5,5,5,5] / [7,7,7,7] ✓   ·   平仄 key-position compliance 100 %   ·   押韵 50 % (首句不入韵) or 75 % (首句入韵)</text>
+  <text x="115" y="3136" font-size="13" fill="#8ba3c7">Average structure score ≈ 94.4 across the four metered cases of the local verification suite (free-form mode has no meter constraint and is scored separately).</text>
+  <text x="115" y="3166" font-size="12.5" fill="#ff9f1c">Note: 押韵 is guaranteed by an external constraint table, not by the network learning rhyme on its own. The network learns rhyme statistically; the decoder guarantees it.</text>
+
+  <!-- ==================== ⑤ TRAINING LOOP ==================== -->
+  <text x="80" y="3226" font-size="19" fill="#00d4ff" font-weight="bold">⑤ Training Loop / 训练循环</text>
+  <line x1="80" y1="3238" x2="1520" y2="3238" stroke="#2a3a5a"/>
+
+  <rect x="100" y="3260" width="1400" height="300" rx="8" fill="#12182a" stroke="#06d6a0" stroke-width="2"/>
+  <text x="130" y="3292" font-size="16" fill="#06d6a0" font-weight="bold">Seven steps / 七步</text>
+  <text x="130" y="3322" font-size="13" fill="#8ba3c7">1. Forward:  pre(1) → shared block ×4 → post(1),  each layer running the full 8-stage physics pipeline</text>
+  <text x="130" y="3348" font-size="13" fill="#8ba3c7">2. Loss:  L = CrossEntropy(logits, targets) + label-weighted CE on the condition span (so the tags cannot be skipped)</text>
+  <text x="130" y="3374" font-size="13" fill="#8ba3c7">3. Backward:  standard autograd — the causal mask makes ∂L/∂x_{&gt;i} ≡ 0 by construction, no special-casing needed</text>
+  <text x="130" y="3400" font-size="13" fill="#8ba3c7">4. τ annealing:  τ(t) = τ₀ · exp(−t / T_decay),  τ₀ = 1.0 → τ_min = 1e-2   (soft causality early for stable gradients, hard causality late for deployment)</text>
+  <text x="130" y="3426" font-size="13" fill="#8ba3c7">5. Physics clipping:  every step, every layer (see the clipping panel in §②)</text>
+  <text x="130" y="3452" font-size="13" fill="#8ba3c7">6. Update:  θ ← θ − η∇_θ L   (AdamW, weight-decay 0.01, gradient clip 1.0, warmup 200, lr 2e-4)</text>
+  <text x="130" y="3478" font-size="13" fill="#8ba3c7">7. Diagnostics logged per step:  mean energy, β, λ, γ_min, and the order parameter r for every loop round</text>
+  <text x="130" y="3510" font-size="13" fill="#ff9f1c">Health criterion:  teacher-forcing NLL ↓ while free generation stays coherent. If NLL falls but generation degenerates → causality leak.</text>
+  <text x="130" y="3538" font-size="12.5" fill="#5a7aa0">Checkpointing: the shared block is wrapped with torch.utils.checkpoint during training so the 4 rounds do not quadruple activation memory.</text>
+
+  <rect x="100" y="3582" width="1400" height="236" rx="8" fill="#1a1020" stroke="#ff4040" stroke-width="2"/>
+  <text x="130" y="3614" font-size="16" fill="#ff4040" font-weight="bold">Three hard constraints — violating any one of them silently breaks the architecture</text>
+  <text x="130" y="3646" font-size="13.5" fill="#ff9f1c">①  The causal mask must be applied BEFORE the softmax. softmax-then-mask keeps future mass in the denominator → every position silently sees the future.</text>
+  <text x="130" y="3674" font-size="13.5" fill="#ff9f1c">②  γ &gt; 0 must hold at all times. If γ collapses to 0, time-reversal symmetry returns and causality dies — the model still trains, but free generation collapses.</text>
+  <text x="130" y="3702" font-size="13.5" fill="#ff9f1c">③  The residual must stay. Without it the compressed map drives ‖Ψ^L‖ → 0 exponentially and the network cannot learn.</text>
+  <text x="130" y="3734" font-size="13" fill="#8ba3c7">Bonus rule:  every statistic taken along the position axis must be a causal prefix mean — a global mean is a future leak in disguise.</text>
+  <text x="130" y="3762" font-size="13" fill="#8ba3c7">Kuramoto identity:  ∂U/∂θ_i = Σ_j W_ij · sin(θ_j − θ_i) — the Kuramoto coupling IS the gradient of the XY energy. The physics is not decorative.</text>
+  <text x="130" y="3794" font-size="12.5" fill="#5a7aa0">These four rules were each learned the hard way during development; they are documented here because they are the real engineering content of this model.</text>
+
+  <!-- ==================== ⑥ REVERSE PASS ==================== -->
+  <text x="80" y="3848" font-size="19" fill="#00d4ff" font-weight="bold">⑥ Reverse Pass / 反向传播 — what actually differentiates this from a Transformer</text>
+  <line x1="80" y1="3860" x2="1520" y2="3860" stroke="#2a3a5a"/>
+
+  <rect x="60" y="3882" width="1480" height="396" rx="12" fill="#0a1620" stroke="#ff006e" stroke-width="2.5"/>
+  <text x="800" y="3916" text-anchor="middle" font-size="17" fill="#ff006e" font-weight="bold">Adjoint-wave reverse pass / 伴随波反向</text>
+  <text x="800" y="3942" text-anchor="middle" font-size="12.5" fill="#8ba3c7">This build uses standard autograd; the identities below are the analytic reading of the same computation — and the reason the model trains stably at 7.9 M parameters.</text>
+
+  <path d="M120,3962 L120,4240" stroke="#ff006e" stroke-width="3" marker-end="url(#arrPink)"/>
+  <text x="100" y="4105" text-anchor="middle" font-size="11.5" fill="#ff006e" transform="rotate(-90 100 4105)">reverse direction</text>
+
+  <rect x="160" y="3964" width="1340" height="56" rx="6" fill="#12182a" stroke="#00f5d4"/>
+  <text x="182" y="3990" font-size="12.5" fill="#00f5d4">⑧ Energy-norm reverse:  Ψ̄⁴ = (1/s)[ Ψ̄⁵ − Re⟨Ψ̄⁵, Ψ̂⁴⟩ Ψ̂⁴ ]   — the radial component is projected out, only the tangential gradient survives</text>
+  <text x="182" y="4010" font-size="11" fill="#5a7aa0">the equal-energy-shell constraint is preserved by construction, exactly like a LayerNorm backward but on a sphere</text>
+
+  <rect x="160" y="4030" width="1340" height="56" rx="6" fill="#12182a" stroke="#ff9f1c"/>
+  <text x="182" y="4056" font-size="12.5" fill="#ff9f1c">⑦ Resonance reverse:  g′(u) = (1+δ²)^(−3/2)   — gradients are non-zero ONLY inside the resonance band</text>
+  <text x="182" y="4076" font-size="11" fill="#5a7aa0">sparse, band-limited gradient: only tokens whose spectral fingerprint matches a head's ω₀ contribute to that head</text>
+
+  <rect x="160" y="4096" width="1340" height="56" rx="6" fill="#12182a" stroke="#4a9eff"/>
+  <text x="182" y="4122" font-size="12.5" fill="#4a9eff">⑥ Standing-wave reverse:  V̄ = Ã† Ψ̄³   — reuses the forward Ã; no second attention matrix is ever materialised</text>
+  <text x="182" y="4142" font-size="11" fill="#5a7aa0">memory traffic halves versus storing both A and Aᵀ</text>
+
+  <rect x="160" y="4162" width="1340" height="56" rx="6" fill="#12182a" stroke="#b967ff"/>
+  <text x="182" y="4188" font-size="12.5" fill="#b967ff">⑤ Retarded-phase + time-field reverse:  |e^{iωT}| = 1 ⇒ the gradient modulus is preserved, so there is NO gradient decay across depth</text>
+  <text x="182" y="4208" font-size="11" fill="#5a7aa0">an additive positional encoding cannot offer this — it perturbs the gradient stream of every layer</text>
+
+  <rect x="160" y="4228" width="1340" height="42" rx="6" fill="#12182a" stroke="#06d6a0"/>
+  <text x="182" y="4254" font-size="12.5" fill="#06d6a0">③ Causal reverse:  the mask is applied before the softmax ⇒ ∂L/∂x_{&gt;i} ≡ 0 exactly. The causality guarantee is structural, not regularized.</text>
+
+  <!-- ==================== ⑦ SPECS & LIMITS ==================== -->
+  <text x="80" y="4308" font-size="19" fill="#00d4ff" font-weight="bold">⑦ Specifications &amp; Honest Limits / 模型规格与诚实边界</text>
+  <line x1="80" y1="4320" x2="1520" y2="4320" stroke="#2a3a5a"/>
+
+  <rect x="90" y="4342" width="700" height="300" rx="8" fill="#12182a" stroke="#4a9eff" stroke-width="2"/>
+  <text x="115" y="4372" font-size="15" fill="#4a9eff" font-weight="bold">Model Specifications</text>
+  <text x="115" y="4400" font-size="12.5" fill="#8ba3c7">Parameters          7,928,124  (7.93 M)</text>
+  <text x="115" y="4424" font-size="12.5" fill="#8ba3c7">Vocabulary          8,016  (char-level + 8 special tokens)</text>
+  <text x="115" y="4448" font-size="12.5" fill="#8ba3c7">d_model             384  (real width; complex dim m = 192)</text>
+  <text x="115" y="4472" font-size="12.5" fill="#8ba3c7">Attention heads     6   (each head = its own ω₀ band + linewidth ratio)</text>
+  <text x="115" y="4496" font-size="12.5" fill="#8ba3c7">Loop                pre 1 + shared ×4 + post 1</text>
+  <text x="115" y="4520" font-size="12.5" fill="#8ba3c7">Max sequence        128 tokens</text>
+  <text x="115" y="4544" font-size="12.5" fill="#8ba3c7">Training data       424,676 poems → 552,631 samples → 31.9 M tokens</text>
+  <text x="115" y="4568" font-size="12.5" fill="#8ba3c7">Split              541,564 / 5,537 / 5,530  (98 % / 1 % / 1 %)</text>
+  <text x="115" y="4592" font-size="12.5" fill="#8ba3c7">val NLL             0.094</text>
+  <text x="115" y="4616" font-size="12.5" fill="#ff9f1c">Label gap           0.076   (NLL increase after shuffling the tags)</text>
+
+  <rect x="820" y="4342" width="690" height="300" rx="8" fill="#1a1020" stroke="#ff4040" stroke-width="2"/>
+  <text x="845" y="4372" font-size="15" fill="#ff4040" font-weight="bold">What this model does NOT guarantee / 明确不做的事</text>
+  <text x="845" y="4402" font-size="12.5" fill="#ff4040">✗  对仗 (couplet parallelism) is not implemented — no constraint, no checker.</text>
+  <text x="845" y="4428" font-size="12.5" fill="#ff4040">✗  粘对 is only implicitly encoded by the standard pattern tables.</text>
+  <text x="845" y="4454" font-size="12.5" fill="#ff4040">✗  意境 quality is NOT auto-verified. It is steered by tag conditioning + corpus priors, nothing more.</text>
+  <text x="845" y="4480" font-size="12.5" fill="#ff4040">✗  Bare, unconstrained generation degenerates into repetition — this checkpoint is for constrained decoding.</text>
+  <text x="845" y="4508" font-size="12.5" fill="#ff4040">✗  The SFT (plain-language intent) and GRPO stages were run, but neither beat the pretrain</text>
+  <text x="865" y="4532" font-size="12.5" fill="#ff4040">checkpoint. The shipped weights are the pretrain checkpoint (stage 1).</text>
+  <text x="845" y="4560" font-size="12.5" fill="#8ba3c7">✓  What it DOES guarantee: line count, characters per line, key-position tone pattern, rhyme group.</text>
+  <text x="845" y="4584" font-size="12.5" fill="#8ba3c7">✓  Tag conditioning is measurably read by the network (label gap 0.076, not 0).</text>
+  <text x="845" y="4612" font-size="12" fill="#5a7aa0">This is a research-grade classical-Chinese-poetry generator, not a general-purpose LM — 7.9 M parameters of pure physics.</text>
+
+  <!-- ==================== LEGEND ==================== -->
+  <g transform="translate(200, 4680)">
+    <rect x="0" y="0" width="1200" height="56" rx="6" fill="#12182a" stroke="#2a3a5a" opacity="0.95"/>
+    <text x="20" y="23" font-size="13" fill="#8ba3c7" font-weight="bold">Legend:</text>
+    <circle cx="100" cy="19" r="5" fill="#4a9eff"/><text x="112" y="24" font-size="11" fill="#8ba3c7">tensor / matrix</text>
+    <circle cx="220" cy="19" r="5" fill="#00d4ff"/><text x="232" y="24" font-size="11" fill="#8ba3c7">coherence</text>
+    <circle cx="310" cy="19" r="5" fill="#ff006e"/><text x="322" y="24" font-size="11" fill="#8ba3c7">resonance</text>
+    <circle cx="410" cy="19" r="5" fill="#06d6a0"/><text x="422" y="24" font-size="11" fill="#8ba3c7">causality / pass</text>
+    <circle cx="545" cy="19" r="5" fill="#b967ff"/><text x="557" y="24" font-size="11" fill="#8ba3c7">phase / loop</text>
+    <circle cx="660" cy="19" r="5" fill="#ff9f1c"/><text x="672" y="24" font-size="11" fill="#8ba3c7">key physics</text>
+    <circle cx="780" cy="19" r="5" fill="#ff4040"/><text x="792" y="24" font-size="11" fill="#8ba3c7">failure / limit</text>
+    <circle cx="910" cy="19" r="5" fill="#00f5d4"/><text x="922" y="24" font-size="11" fill="#8ba3c7">energy / read-out</text>
+    <circle cx="1060" cy="19" r="5" fill="#ffd60a"/><text x="1072" y="24" font-size="11" fill="#8ba3c7">meter</text>
+  </g>
+
+  <text x="800" y="4770" text-anchor="middle" font-size="11.5" fill="#3a4a6a">Loop-PNN · AetherPoem V7.1 · 7.93 M parameters · zero Transformer components · Apache-2.0 · DreamStarPaint / 南京绮梦星绘科技有限公司</text>
+</svg>

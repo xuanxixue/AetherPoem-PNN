@@ -1,0 +1,42 @@
+{
+  "Name": "AetherPoem-PNN",
+  "ChineseName": "物理神经网络古诗生成模型",
+  "Tasks": ["text-generation"],
+  "Library": "modelscope",
+  "Tags": [
+    "pytorch",
+    "custom_tag:physical-neural-network",
+    "custom_tag:pmnn",
+    "custom_tag:loop-pnn",
+    "custom_tag:non-transformer",
+    "custom_tag:chinese-poetry",
+    "custom_tag:traditional-chinese",
+    "custom_tag:regulated-verse",
+    "custom_tag:constrained-decoding",
+    "license:apache-2.0"
+  ],
+  "Description": "Loop-PNN: a classical-Chinese regulated-verse generator with ZERO Transformer components. Sequence modelling is an evolution of a complex-oscillator field — coherence kernel, Boltzmann occupancy, Lorentz resonance, retarded phase, standing wave — with one shared physics block looped 4x. 7.93M params, trained on 424,676 poems, conditioned on 100 discrete tags, with hard prosody constraints for 五绝 / 七绝 / 五律 / 七律. ／ 纯物理神经网络（Loop PNN）古诗生成模型，零 Transformer 组件：相干核 + 玻尔兹曼占据 + 洛伦兹共振 + 推迟相位 + 驻波叠加，共享物理块循环 4 圈。7.93M 参数，42 万首古诗训练，100 个离散条件标签，支持五绝/七绝/五律/七律格律约束解码。",
+  "Readme": "README.md",
+  "License": "apache-2.0",
+  "Frameworks": ["pytorch"],
+  "BaseModel": "",
+  "Size": "31.7MB",
+  "ModelVersion": "v7.1",
+  "Dataset": "Chinese classical poetry (chinese-poetry full corpus + 76k legacy, deduplicated) — 424,676 poems / 552,631 sequences / 31.89M tokens. ／ 中文古诗（chinese-poetry 全量 + legacy 7.6 万首），去重后 42.4 万首 / 55.2 万样本 / 3189 万 tokens。",
+  "Metrics": {
+    "val_nll": 0.0941,
+    "val_perplexity": 1.099,
+    "label_gap": 0.076,
+    "params": 7928124,
+    "vocab_size": 8016,
+    "d_model": 384,
+    "n_heads": 6,
+    "loop": "pre(1) + shared(4) + post(1)",
+    "structural_compliance": {
+      "line_count": "100%",
+      "characters_per_line": "100%",
+      "tone_key_positions": "100%",
+      "rhyme": "100% of the rhyming positions — the reported 50% / 75% is the fraction of lines that ARE rhyming positions in that pattern"
+    }
+  }
+}
